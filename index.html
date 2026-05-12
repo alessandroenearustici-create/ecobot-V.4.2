@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoBot V.4.2</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      display:flex;
+      background:#eef5ef;
+      color:#1f2937;
+      min-height:100vh;
+    }
+
+    /* MENU LATERALE */
+
+    .sidebar{
+      width:280px;
+      background:#0f172a;
+      color:white;
+      padding:20px;
+      overflow-y:auto;
+      position:fixed;
+      height:100vh;
+      box-shadow:4px 0 10px rgba(0,0,0,0.2);
+    }
+
+    .logo{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .logo h1{
+      color:#4ade80;
+      font-size:28px;
+    }
+
+    .logo p{
+      color:#cbd5e1;
+      font-size:14px;
+      margin-top:5px;
+    }
+
+    .menu button{
+      width:100%;
+      background:#1e293b;
+      border:none;
+      color:white;
+      padding:14px;
+      margin-bottom:10px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.3s;
+      text-align:left;
+      font-size:15px;
+    }
+
+    .menu button:hover{
+      background:#22c55e;
+      transform:translateX(5px);
+    }
+
+    /* CONTENUTO */
+
+    .content{
+      margin-left:300px;
+      padding:40px;
+      width:100%;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,#22c55e,#16a34a);
+      padding:30px;
+      border-radius:20px;
+      color:white;
+      margin-bottom:30px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .hero h2{
+      font-size:38px;
+      margin-bottom:10px;
+    }
+
+    .hero p{
+      font-size:18px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      padding:25px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      animation:fade 0.3s ease;
+    }
+
+    .card h2{
+      color:#15803d;
+      margin-bottom:15px;
+    }
+
+    .section-title{
+      margin-top:20px;
+      color:#0f172a;
+      font-weight:bold;
+    }
+
+    ul{
+      margin-left:20px;
+      margin-top:10px;
+    }
+
+    li{
+      margin-bottom:8px;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .footer{
+      margin-top:30px;
+      text-align:center;
+      color:#64748b;
+      font-size:14px;
+    }
+
+    @media(max-width:900px){
+
+      body{
+        flex-direction:column;
+      }
+
+      .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+      }
+
+      .content{
+        margin-left:0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+
+  <div class="sidebar">
+
+    <div class="logo">
+      <h1>EcoBot V.4.2</h1>
+      <p>Riciclo creativo intelligente</p>
+    </div>
+
+    <div class="menu">
+
+      <button onclick="showObject('sedia')">🪑 Sedia</button>
+      <button onclick="showObject('tavolo')">🪵 Tavolo</button>
+      <button onclick="showObject('portapenne')">✏️ Portapenne</button>
+      <button onclick="showObject('mensola')">📚 Mensola</button>
+      <button onclick="showObject('comodino')">🛏️ Comodino</button>
+      <button onclick="showObject('serra')">🌱 Serra</button>
+      <button onclick="showObject('irrigatore')">💧 Irrigatore</button>
+      <button onclick="showObject('cover')">📱 Cover telefono</button>
+      <button onclick="showObject('vaso')">🪴 Vaso</button>
+      <button onclick="showObject('compost')">♻️ Compost</button>
+      <button onclick="showObject('compostiera')">🧺 Compostiera</button>
+      <button onclick="showObject('lampada')">💡 Lampada</button>
+      <button onclick="showObject('fontanino')">🚰 Fontanino</button>
+      <button onclick="showObject('scrivania')">🖥️ Scrivania</button>
+      <button onclick="showObject('reggitazza')">☕ Reggi tazza</button>
+      <button onclick="showObject('sottobicchiere')">🥤 Sottobicchiere</button>
+      <button onclick="showObject('boa')">🌊 Boa Aspiratutto</button>
+
+    </div>
+
+  </div>
+
+  <!-- CONTENUTO -->
+
+  <div class="content">
+
+    <div class="hero">
+      <h2>EcoBot V.4.2</h2>
+      <p>
+        Scopri come trasformare materiali riciclati in oggetti utili,
+        sostenibili e moderni.
+      </p>
+    </div>
+
+    <div id="objectCard" class="card">
+
+      <h2>Benvenuto!</h2>
+
+      <p>
+        Seleziona un oggetto dal menu laterale per vedere:
+      </p>
+
+      <ul>
+        <li>Materiali riciclati necessari</li>
+        <li>Procedura dettagliata</li>
+        <li>Consigli ecologici</li>
+        <li>Difficoltà del progetto</li>
+      </ul>
+
+    </div>
+
+    <div class="footer">
+      EcoBot V.4.2 © 2026 - Progetto EcoTech
+    </div>
+
+  </div>
+
+  <script>
+
+    const objects = {
+
+      sedia: {
+        title:"Sedia riciclata",
+        difficulty:"Media",
+        materials:[
+          "Pallet di legno",
+          "Viti recuperate",
+          "Carta abrasiva",
+          "Vernice ecologica"
+        ],
+        steps:[
+          "Smontare i pallet e selezionare le tavole migliori.",
+          "Levigare accuratamente il legno.",
+          "Assemblare schienale e seduta usando viti.",
+          "Applicare vernice ecologica protettiva."
+        ]
+      },
+
+      tavolo:{
+        title:"Tavolo riciclato",
+        difficulty:"Media",
+        materials:[
+          "Vecchie porte in legno",
+          "Piedi metallici recuperati",
+          "Trapano",
+          "Flatting ecologico"
+        ],
+        steps:[
+          "Pulire e levigare la superficie.",
+          "Fissare i piedi metallici.",
+          "Applicare protezione impermeabile.",
+          "Lasciare asciugare per 24 ore."
+        ]
+      },
+
+      portapenne:{
+        title:"Portapenne",
+        difficulty:"Facile",
+        materials:[
+          "Lattine usate",
+          "Carta colorata",
+          "Colla ecologica"
+        ],
+        steps:[
+          "Pulire la lattina.",
+          "Rivestirla con carta riciclata.",
+          "Decorare a piacere."
+        ]
+      },
+
+      mensola:{
+        title:"Mensola",
+        difficulty:"Media",
+        materials:[
+          "Cassette della frutta",
+          "Staffe metalliche",
+          "Viti"
+        ],
+        steps:[
+          "Carteggiare le cassette.",
+          "Fissare le staffe.",
+          "Montare al muro."
+        ]
+      },
+
+      comodino:{
+        title:"Comodino",
+        difficulty:"Media",
+        materials:[
+          "Vecchie cassette di legno",
+          "Ruote riciclate",
+          "Viti"
+        ],
+        steps:[
+          "Assemblare le cassette.",
+          "Fissare le ruote.",
+          "Aggiungere ripiani interni."
+        ]
+      },
+
+      serra:{
+        title:"Mini serra",
+        difficulty:"Media",
+        materials:[
+          "Bottiglie di plastica",
+          "Tubi PVC recuperati",
+          "Nastro isolante"
+        ],
+        steps:[
+          "Creare la struttura con i tubi.",
+          "Tagliare le bottiglie.",
+          "Montarle per copertura trasparente."
+        ]
+      },
+
+      irrigatore:{
+        title:"Irrigatore",
+        difficulty:"Facile",
+        materials:[
+          "Bottiglia di plastica",
+          "Ago o chiodo",
+          "Spago"
+        ],
+        steps:[
+          "Forare la bottiglia.",
+          "Riempirla d'acqua.",
+          "Appenderla vicino alle piante."
+        ]
+      },
+
+      cover:{
+        title:"Cover per telefono",
+        difficulty:"Media",
+        materials:[
+          "Vecchia gomma",
+          "Tessuti riciclati",
+          "Colla resistente"
+        ],
+        steps:[
+          "Tagliare la sagoma.",
+          "Applicare il tessuto.",
+          "Rifinire i bordi."
+        ]
+      },
+
+      vaso:{
+        title:"Vaso ecologico",
+        difficulty:"Facile",
+        materials:[
+          "Bottiglia di plastica",
+          "Colori acrilici",
+          "Terra"
+        ],
+        steps:[
+          "Tagliare la bottiglia.",
+          "Decorare il contenitore.",
+          "Inserire terra e pianta."
+        ]
+      },
+
+      compost:{
+        title:"Compost naturale",
+        difficulty:"Facile",
+        materials:[
+          "Scarti organici",
+          "Foglie secche",
+          "Acqua"
+        ],
+        steps:[
+          "Mescolare materiali umidi e secchi.",
+          "Lasciare decomporre.",
+          "Girare il compost ogni settimana."
+        ]
+      },
+
+      compostiera:{
+        title:"Compostiera",
+        difficulty:"Media",
+        materials:[
+          "Bidone usato",
+          "Trapano",
+          "Rete metallica"
+        ],
+        steps:[
+          "Forare il bidone per aerazione.",
+          "Inserire rete interna.",
+          "Aggiungere materiali organici."
+        ]
+      },
+
+      lampada:{
+        title:"Lampada riciclata",
+        difficulty:"Media",
+        materials:[
+          "Barattolo di vetro",
+          "Luci LED",
+          "Cavo recuperato"
+        ],
+        steps:[
+          "Pulire il barattolo.",
+          "Inserire le luci LED.",
+          "Chiudere e collegare il cavo."
+        ]
+      },
+
+      fontanino:{
+        title:"Fontanino",
+        difficulty:"Difficile",
+        materials:[
+          "Pompa ad acqua usata",
+          "Secchio riciclato",
+          "Tubi"
+        ],
+        steps:[
+          "Montare la pompa.",
+          "Collegare i tubi.",
+          "Creare circuito continuo d'acqua."
+        ]
+      },
+
+      scrivania:{
+        title:"Scrivania",
+        difficulty:"Media",
+        materials:[
+          "Pallet",
+          "Pannelli di legno",
+          "Viti"
+        ],
+        steps:[
+          "Creare il piano principale.",
+          "Montare le gambe.",
+          "Carteggiare e verniciare."
+        ]
+      },
+
+      reggitazza:{
+        title:"Reggi tazza",
+        difficulty:"Facile",
+        materials:[
+          "Tappi metallici",
+          "Legno riciclato"
+        ],
+        steps:[
+          "Creare base in legno.",
+          "Fissare i supporti.",
+          "Decorare."
+        ]
+      },
+
+      sottobicchiere:{
+        title:"Sottobicchiere",
+        difficulty:"Facile",
+        materials:[
+          "Tappi di sughero",
+          "Colla"
+        ],
+        steps:[
+          "Unire i tappi.",
+          "Tagliare la forma desiderata.",
+          "Lasciare asciugare."
+        ]
+      },
+
+      boa:{
+        title:"Boa Aspiratutto",
+        difficulty:"Difficile",
+        materials:[
+          "Bidone galleggiante riciclato",
+          "Rete filtrante",
+          "Piccolo container",
+          "Pompa elettrica a basso consumo",
+          "Pannello solare"
+        ],
+        steps:[
+          "Creare una struttura galleggiante stabile.",
+          "Installare la rete filtrante per raccogliere plastica e rifiuti.",
+          "Montare il piccolo container interno.",
+          "Installare una pompa che aspira i rifiuti galleggianti.",
+          "Alimentare il sistema con pannelli solari ecologici.",
+          "Posizionare la boa vicino a porti o spiagge."
+        ]
+      }
+
+    };
+
+    function showObject(name){
+
+      const obj = objects[name];
+
+      document.getElementById("objectCard").innerHTML = `
+
+        <h2>${obj.title}</h2>
+
+        <p><strong>Difficoltà:</strong> ${obj.difficulty}</p>
+
+        <div class="section-title">
+          Materiali necessari:
+        </div>
+
+        <ul>
+          ${obj.materials.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+
+        <div class="section-title">
+          Procedura:
+        </div>
+
+        <ul>
+          ${obj.steps.map(step => `<li>${step}</li>`).join("")}
+        </ul>
+
+      `;
+    }
+
+  </script>
+
+</body>
+</html>
